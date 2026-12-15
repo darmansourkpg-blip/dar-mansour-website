@@ -6,8 +6,8 @@ author: The Dar Mansour Journal
 category: koh-phangan-guide
 cover: assets/uploads/koh-phangan-day.webp
 cover_alt: Turquoise bay and white-sand beach on the west coast of Koh Phangan
-seo_title: 'Best Restaurants in Koh Phangan: 40+ Local Picks (2026)'
-description: The best restaurants in Koh Phangan by cuisine, area and occasion — local picks from Dear Phangan and Mama KOP to seafood, sunset tables and romantic dining.
+seo_title: 'Best Restaurants in Koh Phangan: A Local Guide (2026)'
+description: The best restaurants in Koh Phangan, area by area — Dear Phangan for chef-led dining, Mama KOP for beachfront Thai, L'Alcove for French on the sand, and more.
 quick_guide:
   - label: Best for
     value: Travellers and residents choosing where to eat, by cuisine and area
