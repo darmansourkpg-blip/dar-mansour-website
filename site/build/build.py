@@ -9,6 +9,7 @@ import _layout as L
 from _menu import render_menu, render_legend, menu_jsonld
 from _drinks import render_wine_feature, render_wine_groups, render_cocktails
 import _journal
+import _festive
 
 ARTICLES = _journal.load_articles()
 
@@ -718,6 +719,9 @@ pages["contact-dar-mansour-koh-phangan.html"] = L.page(
     "Want to book a table at Dar Mansour? Contact us on WhatsApp, check our location in Koh Phangan and get directions to our Moroccan restaurant.",
     "contact-dar-mansour-koh-phangan.html", contact_body,
     og_image="assets/img/moroccan-garden-lounge-night-koh-phangan.jpg", extra_head=RESTAURANT_SCHEMA)
+
+# Seasonal landing page — Christmas & New Year Couscous Nights
+pages[_festive.SLUG] = _festive.render()
 
 
 # ============================================================ BLOG / JOURNAL
