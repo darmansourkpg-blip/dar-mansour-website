@@ -65,7 +65,7 @@ def render():
 
     body = L.subhero(
         "Festive Season · Koh Phangan",
-        "Christmas &amp; New Year Couscous Nights",
+        "Christmas &amp; New Year Couscous Nights in Koh Phangan",
         "Two special evenings. One Moroccan tradition.",
         HERO, HERO_ALT)
 
@@ -75,7 +75,7 @@ def render():
   <div class="wrap wrap--narrow center reveal">
     <div class="divider"><span>◇◇◇</span></div>
     <p class="lead" style="margin-top:1.4rem;">Spending the festive season in Koh Phangan?</p>
-    <p>This year, Dar Mansour is adding two special Couscous Nights to celebrate Christmas Eve and New Year&rsquo;s Eve through the warmth of Moroccan hospitality.</p>
+    <p>This year, Dar Mansour &ndash; Morocco&rsquo;s Kitchen in Hin Kong, Koh Phangan is adding two special Couscous Nights to celebrate Christmas Eve and New Year&rsquo;s Eve through the warmth of Moroccan hospitality.</p>
   </div>
 </section>'''
 
@@ -89,13 +89,13 @@ def render():
     </div>
     <div class="features">
       <div class="feature reveal">
-        <span class="feature__num">&#127876; Christmas Eve &middot; Thursday, December 24</span>
-        <h3>A Moroccan Christmas Eve</h3>
+        <span class="feature__num">Thursday, December 24</span>
+        <h3>Christmas Eve</h3>
         <p>A warm and relaxed Christmas Eve inspired by Moroccan hospitality &mdash; generous flavours, sharing and time spent with family and friends.</p>
       </div>
       <div class="feature reveal" data-delay="1">
-        <span class="feature__num">&#10024; New Year&rsquo;s Eve &middot; Thursday, December 31</span>
-        <h3>One Last Feast Before 2027</h3>
+        <span class="feature__num">Thursday, December 31</span>
+        <h3>New Year&rsquo;s Eve</h3>
         <p>One last Moroccan feast before welcoming 2027 &mdash; an evening of couscous, sharing and good company at Dar Mansour.</p>
       </div>
     </div>
@@ -112,13 +112,11 @@ def render():
     </div>
     <div class="features">
       <div class="feature reveal">
-        <span class="feature__num">&#129385; Couscous Beldi</span>
-        <h3>Slow-cooked beef</h3>
+        <h3>Couscous Beldi</h3>
         <p>Tender chuck roll beef slow-cooked for over 5 hours, served with six vegetables over light hand-rolled couscous, with chickpeas, warm spiced broth and homemade Tfaya &mdash; slow-caramelised onions and raisins with cinnamon and honey.</p>
       </div>
       <div class="feature reveal" data-delay="1">
-        <span class="feature__num">&#129365; Couscous Darna</span>
-        <h3>Garden vegetables</h3>
+        <h3>Couscous Darna</h3>
         <p>Six vegetables, each cooked separately in its own pot and spice blend, served over light hand-rolled couscous with chickpeas, warm broth and homemade Tfaya.</p>
       </div>
     </div>
@@ -152,13 +150,13 @@ def render():
 <section class="section book">
   <div class="wrap wrap--narrow reveal">
     <span class="eyebrow">Reservations &amp; Pre-orders</span>
-    <h2>Reserve Your Couscous Night</h2>
-    <p class="lead">Places are limited for both evenings. Reserve your table and pre-order your couscous via WhatsApp.</p>
+    <h2>Christmas Eve &amp; New Year&rsquo;s Eve at Dar Mansour</h2>
+    <p class="lead">December 24 &amp; December 31. Reserve your table and pre-order your couscous via WhatsApp.</p>
     <div class="book__actions">
       <a class="btn btn--primary" href="{wa_href}" target="_blank" rel="noopener">{L.WA_ICON} Reserve via WhatsApp</a>
       <a class="btn btn--ghost" href="https://share.google/Rp8YllnPe9Z9E9Va0" target="_blank" rel="noopener">Get Directions</a>
     </div>
-    <p class="book__meta">December 24 &amp; December 31 &middot; Dar Mansour &ndash; Morocco&rsquo;s Kitchen &middot; Hin Kong, Koh Phangan &middot; WhatsApp +66 82 276 7757</p>
+    <p class="book__meta">Dar Mansour &ndash; Morocco&rsquo;s Kitchen &middot; Moroccan restaurant in Hin Kong, Koh Phangan &middot; Reservations &amp; pre-orders via WhatsApp: +66 82 276 7757</p>
   </div>
 </section>'''
 
