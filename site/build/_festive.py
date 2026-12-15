@@ -142,7 +142,7 @@ def render():
         <span class="eyebrow">Moroccan Hospitality</span>
         <h2>A Table Made for Sharing</h2>
         <p>Whether you&rsquo;re celebrating with family, friends or travelling companions, these two evenings are about what Moroccan hospitality does best: bringing people together through warmth, generosity and the pleasure of sharing.</p>
-        <a class="textlink" href="moroccan-menu-koh-phangan.html">Explore the full menu {A}</a>
+        <a class="textlink" href="moroccan-menu-koh-phangan.html">Discover the menu {A}</a>
       </div>
     </div>
   </div>
