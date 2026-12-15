@@ -194,7 +194,14 @@ home_body = f'''
 RESTAURANT_SCHEMA = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","@id":"https://darmansour.com/#restaurant","name":"Dar Mansour - Morocco's Kitchen","alternateName":"Dar Mansour","slogan":"Rooted in tradition, slow cooked with care.","description":"Dar Mansour is a boutique Moroccan slow dining restaurant in Koh Phangan, Thailand, celebrating Moroccan hospitality through handcrafted cuisine, traditional slow cooking, curated wine pairings, contemporary art, music and immersive cultural experiences inspired by Morocco's rich culinary heritage.","servesCuisine":"Moroccan","priceRange":"$$$","url":"https://darmansour.com/","telephone":"+66822767757","email":"hello@darmansour.com","image":"https://darmansour.com/assets/img/moroccan-garden-dining-koh-phangan.jpg","hasMenu":"https://darmansour.com/moroccan-menu-koh-phangan.html","sameAs":["https://instagram.com/darmansour.kohphangan","https://www.facebook.com/p/Dar-Mansour-Koh-Phangan-61574622040198/","https://share.google/Rp8YllnPe9Z9E9Va0","https://www.tripadvisor.com/Restaurant_Review-d32851492","https://www.wikidata.org/wiki/Q140585802","https://www.crunchbase.com/organization/dar-mansour-morocco-s-kitchen","https://www.openstreetmap.org/node/14021567355","https://maps.apple.com/place?place-id=I620A58D27664AA56&address=5%2F5+O+Bo+to+Ko+Pa-Ngan+Road%2C+Ko+Pha-Ngan%2C+Ko+Pha-Ngan+District%2C+Surat+Thani+84280%2C+Thailand&coordinate=9.753081%2C99.968740&name=Dar+Mansour+-+Morocco%27s+Kitchen&_provider=9902","https://www.bing.com/maps?ss=ypid.YN8178x5570947916035674182","https://www.pinterest.com/darmansourkohphangan/","https://www.linkedin.com/company/darmansour/"],"address":{"@type":"PostalAddress","streetAddress":"Hin Kong Road, Sri Thanu area","addressLocality":"Koh Phangan","addressRegion":"Surat Thani","postalCode":"84280","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":9.753356308284413,"longitude":99.96873999581217},"acceptsReservations":"True","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"19:00","closes":"22:30"}]}
 </script>'''
-HOME_SCHEMA = RESTAURANT_SCHEMA
+# Explicit Organization entity (with logo) alongside the Restaurant node, so the
+# brand reads as a complete Organization for Ahrefs / Google / AI engines. The
+# Restaurant (#restaurant) is the place; the Organization (#organization) is the
+# publishing brand that owns it — kept in sync with the article publisher.
+ORGANIZATION_SCHEMA = '''<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","@id":"https://darmansour.com/#organization","name":"Dar Mansour - Morocco's Kitchen","alternateName":"Dar Mansour","url":"https://darmansour.com/","logo":{"@type":"ImageObject","url":"https://darmansour.com/assets/logo/dar-mansour-logo-green.png"},"image":"https://darmansour.com/assets/img/moroccan-garden-dining-koh-phangan.jpg","email":"hello@darmansour.com","telephone":"+66822767757","sameAs":["https://instagram.com/darmansour.kohphangan","https://www.facebook.com/p/Dar-Mansour-Koh-Phangan-61574622040198/","https://share.google/Rp8YllnPe9Z9E9Va0","https://www.tripadvisor.com/Restaurant_Review-d32851492","https://www.wikidata.org/wiki/Q140585802","https://www.crunchbase.com/organization/dar-mansour-morocco-s-kitchen","https://www.openstreetmap.org/node/14021567355","https://www.bing.com/maps?ss=ypid.YN8178x5570947916035674182","https://www.pinterest.com/darmansourkohphangan/","https://www.linkedin.com/company/darmansour/"]}
+</script>'''
+HOME_SCHEMA = RESTAURANT_SCHEMA + "\n" + ORGANIZATION_SCHEMA
 
 pages["index.html"] = L.page(
     "Dar Mansour | Moroccan Slow-Dining Restaurant, Koh Phangan",
@@ -912,6 +919,78 @@ def lint_static_pages(pages):
               f"(edit the source in build.py / _menu.py / _drinks.py, or whitelist).")
 
 lint_static_pages(pages)
+
+# ============================================================ ARTICLE SCHEMA
+# Several editorial content pages are built through the generic L.page() helper
+# and so only carry a BreadcrumbList. Ahrefs (and AI engines) classify them as
+# "Article" pages and expect Article schema + machine-readable dates. The Journal
+# articles already get full BlogPosting schema via _journal; here we give the
+# same treatment to the static editorial pages, attributing them to the brand
+# Organization (publisher = author, since these are house-published pages).
+import json as _json
+import html as _html_mod
+
+ORG_SCHEMA = {
+    "@type": "Organization",
+    "@id": f"{L.SITE_URL}/#organization",
+    "name": "Dar Mansour - Morocco's Kitchen",
+    "url": f"{L.SITE_URL}/",
+    "logo": {"@type": "ImageObject",
+             "url": f"{L.SITE_URL}/assets/logo/dar-mansour-logo-green.png"},
+    "sameAs": _journal.SAME_AS,
+}
+
+# datePublished: the site opened on this date (repo launch) — all these pages
+# shipped with it. dateModified: last git commit of the generator (freshness),
+# never a blanket "today" and never earlier than the published date.
+_ARTICLE_PUBLISHED = "2026-08-06"
+_ARTICLE_MODIFIED = _journal._git_mod_date(os.path.abspath(__file__)) or _ARTICLE_PUBLISHED
+if _ARTICLE_MODIFIED < _ARTICLE_PUBLISHED:
+    _ARTICLE_MODIFIED = _ARTICLE_PUBLISHED
+
+# slug -> articleSection label (used as the article's section)
+ARTICLE_SCHEMA_PAGES = {
+    "moroccan-wine-pairing-koh-phangan.html": "Food & Drink",
+    "moroccan-restaurant-reviews-koh-phangan.html": "Reviews",
+    "moroccan-pantry-koh-phangan.html": "Food & Drink",
+    "moroccan-interior-art-koh-phangan.html": "Art & Design",
+    "best-moroccan-restaurant-world-press.html": "Press & Recognition",
+    "koh-phangan-guide.html": "Koh Phangan Guide",
+    "moroccan-culture-cuisine.html": "Moroccan Culture",
+}
+
+def _page_field(html, pattern):
+    m = re.search(pattern, html)
+    # Unescape HTML entities (&amp; -> &) so the JSON-LD carries clean text.
+    return _html_mod.unescape(m.group(1)) if m else ""
+
+for _slug, _section in ARTICLE_SCHEMA_PAGES.items():
+    _html = pages.get(_slug)
+    if not _html or "</head>" not in _html:
+        print(f"  ⚠ [{_slug}] could not inject Article schema (page missing).")
+        continue
+    _headline = _page_field(_html, r"<title>(.*?)</title>")
+    _desc = _page_field(_html, r'<meta name="description" content="(.*?)"')
+    _image = _page_field(_html, r'<meta property="og:image" content="(.*?)"')
+    _canonical = _page_field(_html, r'<link rel="canonical" href="(.*?)"') \
+        or f"{L.SITE_URL}/{_slug}"
+    _schema = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": _headline,
+        "description": _desc,
+        "image": _image,
+        "datePublished": f"{_ARTICLE_PUBLISHED}T09:00:00+07:00",
+        "dateModified": f"{_ARTICLE_MODIFIED}T09:00:00+07:00",
+        "author": ORG_SCHEMA,
+        "publisher": ORG_SCHEMA,
+        "mainEntityOfPage": _canonical,
+        "articleSection": _section,
+    }
+    _tag = '<script type="application/ld+json">' + \
+        _json.dumps(_schema, ensure_ascii=False) + "</script>\n</head>"
+    pages[_slug] = _html.replace("</head>", _tag, 1)
+    print("article schema +", _slug)
 
 # ============================================================ WRITE
 def _home_to_root(html):
