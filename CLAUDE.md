@@ -214,9 +214,14 @@ article et toute évolution du site.
 
 **4. Balisage Schema.org / JSON-LD (géré par `_journal.py` / `build.py`)**
 - Types : `BlogPosting` (articles), `FAQPage`, `Restaurant` (home + contact), `Organization`, `Person`.
-- **Fraîcheur** : `datePublished` + `dateModified`. `dateModified` = **date du dernier commit git**
-  du fichier (repli : champ front matter `updated:`, puis date de publication). Ne pas remettre
-  `dateModified = datePublished` en dur. Le workflow de déploiement doit garder `fetch-depth: 0`.
+- **Fraîcheur** : `datePublished` + `dateModified`. Ordre réel appliqué par `_journal.py` :
+  **1. le champ front matter `updated:` s'il existe — il l'emporte sur tout le reste**, **2.** à
+  défaut la date du dernier commit git du fichier, **3.** à défaut la date de publication
+  (et jamais antérieure à elle). ⚠️ **Conséquence : une page qui porte un `updated:` figé ne verra
+  plus jamais son signal de fraîcheur évoluer**, quelles que soient les modifications. Après une
+  modification de fond d'un article qui porte un `updated:`, **mettre ce champ à jour**, sinon
+  `dateModified` reste bloqué. Ne pas remettre `dateModified = datePublished` en dur. Le workflow
+  de déploiement doit garder `fetch-depth: 0` pour que le repli git fonctionne.
 - **`sameAs`** (profils officiels) centralisé dans la constante **`SAME_AS`** (`_journal.py`) **et**
   dans le schéma Restaurant (`build.py`) — garder les deux **synchronisés**. Profils actuels :
   Instagram, Facebook, Google (fiche Maps), TripAdvisor, **Wikidata (`Q140585802`)**,

@@ -1,7 +1,7 @@
 ---
 title: 'Best Restaurants in Koh Phangan: A Local Guide for 2026'
 date: 2026-07-11
-updated: 2026-08-04
+updated: 2026-12-15
 author: The Dar Mansour Journal
 category: koh-phangan-guide
 cover: assets/uploads/koh-phangan-day.webp
