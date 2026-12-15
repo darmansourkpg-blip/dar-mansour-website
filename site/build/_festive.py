@@ -99,6 +99,9 @@ def render():
         <p>One last Moroccan feast before welcoming 2027 &mdash; an evening of couscous, sharing and good company at Dar Mansour.</p>
       </div>
     </div>
+    <div class="center reveal" style="margin-top:2.8rem;">
+      <a class="btn btn--light" href="''' + wa_href + '''" target="_blank" rel="noopener">''' + L.WA_ICON + ''' Reserve &amp; Pre-order My Evening</a>
+    </div>
   </div>
 </section>'''
 
@@ -139,7 +142,7 @@ def render():
         <span class="eyebrow">Moroccan Hospitality</span>
         <h2>A Table Made for Sharing</h2>
         <p>Whether you&rsquo;re celebrating with family, friends or travelling companions, these two evenings are about what Moroccan hospitality does best: bringing people together through warmth, generosity and the pleasure of sharing.</p>
-        <a class="textlink" href="moroccan-slow-dining-koh-phangan.html">Discover our slow-food concept {A}</a>
+        <a class="textlink" href="moroccan-menu-koh-phangan.html">Explore the full menu {A}</a>
       </div>
     </div>
   </div>
