@@ -38,10 +38,14 @@ def _events_jsonld():
                  "url": f"{L.SITE_URL}/"}
     img = f"{L.SITE_URL}/{HERO}"
 
-    def ev(name, start, desc):
+    def ev(name, start, end, desc):
         return {
             "@context": "https://schema.org", "@type": "FoodEvent",
-            "name": name, "startDate": start,
+            # endDate = the venue's normal dinner close (19:00–22:30), so the
+            # event has a defined window. performer and offers are intentionally
+            # omitted: there is no live act, and no fixed price is published
+            # (pre-order via WhatsApp) — Google lists them as optional only.
+            "name": name, "startDate": start, "endDate": end,
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "eventStatus": "https://schema.org/EventScheduled",
             "location": place, "organizer": organizer, "image": img,
@@ -49,10 +53,12 @@ def _events_jsonld():
         }
 
     import json
-    e1 = ev("Christmas Eve Couscous Night", "2026-12-24T19:00:00+07:00",
+    e1 = ev("Christmas Eve Couscous Night",
+            "2026-12-24T19:00:00+07:00", "2026-12-24T22:30:00+07:00",
             "A warm and relaxed Christmas Eve inspired by Moroccan hospitality — "
             "generous flavours, sharing and time spent with family and friends.")
-    e2 = ev("New Year's Eve Couscous Night", "2026-12-31T19:00:00+07:00",
+    e2 = ev("New Year's Eve Couscous Night",
+            "2026-12-31T19:00:00+07:00", "2026-12-31T22:30:00+07:00",
             "One last Moroccan feast before welcoming 2027 — an evening of "
             "couscous, sharing and good company at Dar Mansour.")
     return (f'<script type="application/ld+json">{json.dumps(e1, ensure_ascii=False)}</script>'
