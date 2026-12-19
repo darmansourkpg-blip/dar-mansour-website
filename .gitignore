@@ -21,3 +21,6 @@ __pycache__/
 
 # Généré au build puis publié avec le site (référence IndexNow) — pas commité.
 site/indexnow-manifest.json
+
+# Local, non-deployed design previews
+site/_preview-*.html
