@@ -20,6 +20,31 @@ pages = {}
 
 
 # ============================================================ HOME
+# Seasonal ribbon — slim festive strip below the hero (above the trust bar),
+# linking to the Christmas & New Year Couscous Nights page. Self-contained
+# (scoped .festive- styles) so it lifts out cleanly after the holidays: delete
+# FESTIVE_RIBBON and its {FESTIVE_RIBBON} reference in home_body.
+FESTIVE_RIBBON = '''
+<style>
+.festive-ribbon{display:block;background:var(--green-deep);color:#fff;text-decoration:none}
+.festive-ribbon__inner{display:flex;align-items:center;justify-content:center;gap:1.3rem;padding:.95rem 1rem;flex-wrap:wrap;text-align:center}
+.festive-ribbon__eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#fff;opacity:.95}
+.festive-ribbon__text{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:#fff;letter-spacing:.01em;line-height:1.15}
+.festive-ribbon__dot{color:#fff;opacity:.5}
+.festive-ribbon__cta{font-size:.76rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#fff;border:1.5px solid rgba(255,255,255,.8);padding:.5rem 1.05rem;border-radius:999px;transition:background .22s ease,color .22s ease;white-space:nowrap}
+.festive-ribbon:hover .festive-ribbon__cta{background:#fff;color:var(--green-deep)}
+@media(max-width:640px){.festive-ribbon__eyebrow,.festive-ribbon__dot{display:none}.festive-ribbon__text{font-size:1.34rem}.festive-ribbon__inner{gap:.9rem}}
+</style>
+<a class="festive-ribbon" href="couscous-nights-koh-phangan.html">
+  <span class="wrap festive-ribbon__inner">
+    <span class="festive-ribbon__eyebrow">Festive Season</span>
+    <span class="festive-ribbon__dot" aria-hidden="true">&middot;</span>
+    <span class="festive-ribbon__text">Christmas Eve &amp; New Year&rsquo;s Eve Couscous Nights &mdash; Dec 24 &amp; 31</span>
+    <span class="festive-ribbon__cta">I&rsquo;m interested &rarr;</span>
+  </span>
+</a>
+'''
+
 home_body = f'''
 <section class="hero">
   <div class="hero__media"><picture>
@@ -37,7 +62,7 @@ home_body = f'''
   </div>
   <span class="hero__scroll" aria-hidden="true">Scroll</span>
 </section>
-
+{FESTIVE_RIBBON}
 <div class="trust"><div class="wrap trust__inner">
   <span class="trust__item"><strong>By Reservation</strong></span>
   <span class="trust__item"><strong>Pre-order</strong> Philosophy</span>
