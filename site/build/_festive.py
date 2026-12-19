@@ -122,10 +122,12 @@ def render():
     <div class="features">
       <div class="feature reveal">
         <h3>Couscous Beldi</h3>
+        <span class="festive-price" style="display:block;color:var(--green);font-weight:700;letter-spacing:.02em;margin:.15rem 0 .7rem;">&#3647;540 <span style="color:var(--muted);font-weight:400;font-size:.9em;">per guest</span></span>
         <p>Tender chuck roll beef slow-cooked for over 5 hours, served with six vegetables over light hand-rolled couscous, with chickpeas, warm spiced broth and homemade Tfaya &mdash; slow-caramelised onions and raisins with cinnamon and honey.</p>
       </div>
       <div class="feature reveal" data-delay="1">
         <h3>Couscous Darna</h3>
+        <span class="festive-price" style="display:block;color:var(--green);font-weight:700;letter-spacing:.02em;margin:.15rem 0 .7rem;">&#3647;480 <span style="color:var(--muted);font-weight:400;font-size:.9em;">per guest</span></span>
         <p>Six vegetables, each cooked separately in its own pot and spice blend, served over light hand-rolled couscous with chickpeas, warm broth and homemade Tfaya.</p>
       </div>
     </div>
