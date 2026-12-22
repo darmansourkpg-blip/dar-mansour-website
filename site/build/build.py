@@ -281,6 +281,7 @@ menu_body = L.breadcrumb(("Menu", None)) + L.subhero(
 {render_menu()}
 
   <div class="menu-note note reveal"><p>Each main dish is an individual serving, crafted for one guest. Like many slow-cooked meals, our dishes often taste even better the next day — don't hesitate to take home any leftovers to enjoy later.</p></div>
+  <div class="center reveal" style="margin-top:2rem;"><a class="textlink" href="couscous-nights-koh-phangan.html">Join our festive Couscous Nights — Christmas Eve &amp; New Year&rsquo;s Eve ''' + A + '''</a></div>
 </div></section>
 ''' + L.cta_band("Ready to taste Morocco in Koh Phangan?",
     "Book now via WhatsApp to reserve your table and pre-order your soulful Moroccan dinner.") + L.related(
