@@ -6,11 +6,16 @@ header, footer) and existing CSS components (subhero, features, split, note,
 book). Linked by direct URL / social, not added to the main navigation.
 """
 
+import os, json
 from urllib.parse import quote
 import _layout as L
+import _journal
 
 SLUG = "couscous-nights-koh-phangan.html"
 CANONICAL = f"{L.SITE_URL}/{SLUG}"
+# Page first published with the festive campaign; dateModified tracks the last
+# git commit of this generator (freshness), never earlier than the published date.
+PUBLISHED = "2026-12-15"
 HERO = "assets/uploads/moroccan-couscous-vegetables-dar-mansour-koh-phangan.jpg"
 HERO_ALT = ("Moroccan couscous with slow-cooked vegetables, chickpeas and Tfaya "
             "served in a traditional dish at Dar Mansour, Koh Phangan")
@@ -63,6 +68,40 @@ def _events_jsonld():
             "couscous, sharing and good company at Dar Mansour.")
     return (f'<script type="application/ld+json">{json.dumps(e1, ensure_ascii=False)}</script>'
             f'<script type="application/ld+json">{json.dumps(e2, ensure_ascii=False)}</script>')
+
+
+def _article_jsonld():
+    """Article schema for the festive landing page (house-published editorial),
+    with machine-readable dates. Clears the 'missing Article schema' / 'missing
+    machine-readable dates' audit flags and strengthens AI discoverability."""
+    site = L.SITE_URL
+    mod = _journal._git_mod_date(os.path.abspath(__file__)) or PUBLISHED
+    if mod < PUBLISHED:
+        mod = PUBLISHED
+    org = {
+        "@type": "Organization",
+        "@id": f"{site}/#organization",
+        "name": "Dar Mansour - Morocco's Kitchen",
+        "url": f"{site}/",
+        "logo": {"@type": "ImageObject",
+                 "url": f"{site}/assets/logo/dar-mansour-logo-green.png"},
+        "sameAs": _journal.SAME_AS,
+    }
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Christmas & New Year Couscous Nights in Koh Phangan",
+        "description": ("Two festive Couscous Nights at Dar Mansour, Koh Phangan "
+                        "— Christmas Eve and New Year's Eve."),
+        "image": f"{site}/{HERO}",
+        "datePublished": f"{PUBLISHED}T09:00:00+07:00",
+        "dateModified": f"{mod}T09:00:00+07:00",
+        "author": org,
+        "publisher": org,
+        "mainEntityOfPage": CANONICAL,
+        "articleSection": "Festive Season",
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def render():
@@ -171,9 +210,9 @@ def render():
   </div>
 </section>'''
 
-    body += _events_jsonld()
+    body += _events_jsonld() + _article_jsonld()
 
     return L.page(
         "Christmas &amp; New Year Couscous Nights | Dar Mansour Koh Phangan",
-        "Two festive Couscous Nights at Dar Mansour, Koh Phangan — Christmas Eve (Dec 24) and New Year's Eve (Dec 31). Slow-cooked Moroccan couscous, Beldi or Darna. Reserve via WhatsApp.",
+        "Two festive Couscous Nights at Dar Mansour, Koh Phangan — Christmas Eve &amp; New Year's Eve. Slow-cooked couscous, Beldi or Darna. Reserve via WhatsApp.",
         SLUG, body, og_image=HERO, body_class="festive")
